@@ -98,6 +98,15 @@ namespace WildFlowersReimagined
 
         }
 
+        /// <summary>
+        /// Returns the API object
+        /// </summary>
+        /// <returns></returns>
+        public override object GetApi()
+        {
+            return new WildFlowersReimaginedApi(this.seedMap);
+        }
+
 
         public static FlowerGrassConfig ConfigLoadedFlowerConfig()
         {
