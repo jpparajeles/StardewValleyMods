@@ -10,7 +10,7 @@ using System;
 namespace WildFlowersReimagined
 {
     [XmlType("Mods_jppWildFlowersReimagined_FlowerGrass")]
-    public class FlowerGrass : Grass
+    public class FlowerGrass : Grass, IFlowerGrass
     {
         [XmlIgnore]
         private readonly HoeDirt fakeDirt = new();
@@ -186,6 +186,14 @@ namespace WildFlowersReimagined
 
                 }
             }
+        }
+
+        /// <summary>
+        /// Public API harvest method.
+        /// </summary>
+        public void Harvest()
+        {
+            Harvest(this.Tile, false);
         }
 
         public override bool performUseAction(Vector2 tileLocation)
