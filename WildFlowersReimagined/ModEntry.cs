@@ -449,6 +449,24 @@ namespace WildFlowersReimagined
         /// <param name="e">Unused</param>
         private void OnSaveLoaded(object? sender, SaveLoadedEventArgs e)
         {
+
+            if (!this.Config.ModEnabled)
+            {
+                this.Monitor.Log("Mod disabled", LogLevel.Debug);
+                return;
+            }
+
+            var ignoreList = Game1.content.Load<IgnoreList>(ignoreListAssetKey);
+
+            //Init the seed map
+            seedMap.Init(this.Monitor, ignoreList);
+            if (!this.flowerConfigEnabled)
+            {
+                AddFlowerConfig();
+                flowerConfigEnabled = true;
+            }
+
+
             // if this is not the main player, don't try to load the data
             if (!Context.IsMainPlayer)
             {
@@ -681,6 +699,7 @@ namespace WildFlowersReimagined
                 return;
             }
 
+            /*
             var ignoreList = Game1.content.Load<IgnoreList>(ignoreListAssetKey);
 
             //Init the seed map
@@ -690,6 +709,7 @@ namespace WildFlowersReimagined
                 AddFlowerConfig();
                 flowerConfigEnabled = true;
             }
+            */
 
 
 
