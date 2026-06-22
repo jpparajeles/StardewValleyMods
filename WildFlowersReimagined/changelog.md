@@ -1,3 +1,7 @@
+# 3.3.3
+- *New integration*: Add compatibility with Auto Forage
+- *Improvement*: Load the mod data on save load.
+
 # 3.3.2
 - *Bugfix*: Removes invalid locations from the save file so it doesn't generate warnings on load
 - *Improvement*: Skip saving empty locations to reduce the amount of data saved and loaded 
