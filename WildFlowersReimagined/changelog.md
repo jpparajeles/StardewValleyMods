@@ -1,3 +1,6 @@
+# 3.3.4
+- *Bugfix*: Fixes issue with Walk of life.
+
 # 3.3.3
 - *New integration*: Add compatibility with Auto Forage
 - *Improvement*: Load the mod data on save load.

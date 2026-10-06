@@ -763,6 +763,7 @@ namespace WildFlowersReimagined
                     this.Monitor.LogOnce($"{location.Name}: {locationSeason} has {localFlowers.Count} flowers");
                 }
                 var replacements = new List<(Vector2 key, FlowerGrass replacement)>();
+                HoeDirt sharedDirt = new();
                 foreach (var pair in location.terrainFeatures.Pairs.Where(p => p.Value is Grass))
                 {
                     var key = pair.Key;
@@ -815,6 +816,7 @@ namespace WildFlowersReimagined
                             var crop = new Crop(choice, (int)key.X, (int)key.Y, location);
 
                             crop.growCompletely();
+                            crop.Dirt = sharedDirt;
                             crop.newDay(0);
 
                             var flowerGrass = new FlowerGrass(grassValue.grassType.Value, grassValue.numberOfWeeds.Value, crop, this.Config.FlowerGrassConfig);
