@@ -110,12 +110,16 @@ namespace WildFlowersReimagined
 
         public FlowerGrass(int which, int numberOfWeeds, Crop crop, FlowerGrassConfig flowerGrassConfig) : this()
         {
-            //Location = Game1.currentLocation;
             grassType.Value = (byte)which;
             this.numberOfWeeds.Value = numberOfWeeds;
             this.Crop = crop;
             loadSprite();
             this.FlowerGrassConfig = flowerGrassConfig;
+            // Fix old saves
+            if (this.Crop != null && this.Crop.Dirt == null)
+            {
+               this.Crop.Dirt = fakeDirt;
+            }
 
         }
 
@@ -146,6 +150,15 @@ namespace WildFlowersReimagined
             base.dayUpdate();
             if (this.Crop != null)
             {
+                if (this.Crop.Dirt == null)
+                {
+                    this.Crop.Dirt = fakeDirt;
+                }
+                if (this.Crop.currentLocation == null)
+                {
+                    this.Crop.currentLocation = this.Location;
+                }
+
                 Crop.newDay(0);
             }
             

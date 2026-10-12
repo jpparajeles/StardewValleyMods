@@ -1,3 +1,6 @@
+# 3.3.5
+- *Bugfix*: Fixes issue with Deluxe Grabber Redux Fixes
+
 # 3.3.4
 - *Bugfix*: Fixes issue with Walk of life.
 
